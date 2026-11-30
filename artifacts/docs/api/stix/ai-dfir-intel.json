@@ -1920,7 +1920,7 @@
    "id": "attack-pattern--626b890a-e593-5499-b71d-5c0984182895",
    "created": "2026-02-12T00:00:00.000Z",
    "modified": "2026-02-12T00:00:00.000Z",
-   "name": "AI Agent Tools",
+   "name": "Agentic AI",
    "external_references": [
     {
      "source_name": "mitre-atlas",

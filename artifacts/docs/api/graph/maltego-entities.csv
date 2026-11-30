@@ -225,7 +225,7 @@ maltego.Phrase,atlas:AML.T0011,technique,AML.T0011 User Execution
 maltego.Phrase,atlas:AML.T0012,technique,AML.T0012 Valid Accounts
 maltego.Phrase,atlas:AML.T0016.001,technique,AML.T0016.001 Software Tools
 maltego.Phrase,atlas:AML.T0016.002,technique,AML.T0016.002 Generative AI
-maltego.Phrase,atlas:AML.T0016.004,technique,AML.T0016.004 AI Agent Tools
+maltego.Phrase,atlas:AML.T0016.004,technique,AML.T0016.004 Agentic AI
 maltego.Phrase,atlas:AML.T0017.001,technique,AML.T0017.001 Autonomous Exploit Development
 maltego.Phrase,atlas:AML.T0017.002,technique,AML.T0017.002 AI Agent Tools
 maltego.Phrase,atlas:AML.T0024,technique,AML.T0024 Exfiltration via AI Inference API

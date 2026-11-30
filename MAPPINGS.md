@@ -180,7 +180,7 @@ configs, plaintext credential files, model files, macOS autostart). It answers
 
 ## ATLAS Technique Index
 
-Titles are ATLAS 2026.10 names, generated from `artifacts/schema/technique-ids.json` by `artifacts/scripts/sync_mappings.py`.
+Titles are ATLAS 2026.11 names, generated from `artifacts/schema/technique-ids.json` by `artifacts/scripts/sync_mappings.py`.
 
 | ATLAS ID | Title | Tactic | Rule count |
 |----------|-------|--------|------------|
@@ -190,7 +190,7 @@ Titles are ATLAS 2026.10 names, generated from `artifacts/schema/technique-ids.j
 | T0010.003 | Supply Chain Compromise: Model Repository | Initial Access | 3 |
 | T0011    | User Execution | Execution | 13 |
 | T0012    | Valid Accounts | Initial Access, Privilege Escalation, Lateral Movement | 4 |
-| T0018    | Manipulate AI Model | AI Attack Adaptation, Persistence | 5 |
+| T0018    | Manipulate AI Model Artifact | AI Attack Adaptation, Persistence | 5 |
 | T0024    | Exfiltration via AI Inference API | Exfiltration | 8 |
 | T0029    | Denial of AI Service | Impact | 7 |
 | T0049    | Exploit Public-Facing Application | Initial Access | 1 |
