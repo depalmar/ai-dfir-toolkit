@@ -1,5 +1,5 @@
 {
- "atlas_release": "2026.10",
+ "atlas_release": "2026.11",
  "stats": {
   "actors": 22,
   "cases": 26,
@@ -3158,7 +3158,7 @@
    },
    {
     "technique": "AML.T0016.004",
-    "name": "AI Agent Tools",
+    "name": "Agentic AI",
     "actors": 1,
     "cases": 0,
     "score": 2,
@@ -7162,7 +7162,7 @@
     "hunt": [
      {
       "technique": "AML.T0016.004",
-      "name": "AI Agent Tools",
+      "name": "Agentic AI",
       "tactics": [
        "AML.TA0003"
       ],
@@ -15010,7 +15010,7 @@
    {
     "id": "atlas:AML.T0016.004",
     "type": "technique",
-    "label": "AML.T0016.004 AI Agent Tools",
+    "label": "AML.T0016.004 Agentic AI",
     "framework": "ATLAS"
    },
    {
