@@ -1,5 +1,5 @@
 {
- "atlas_release": "2026.11",
+ "atlas_release": "2026.12",
  "stats": {
   "actors": 22,
   "cases": 26,
@@ -3203,12 +3203,13 @@
    "AML.TA0005": 9,
    "AML.TA0001": 8,
    "AML.TA0002": 9,
-   "AML.TA0007": 8,
-   "AML.TA0012": 7,
+   "AML.TA0012": 4,
    "AML.TA0014": 7,
    "AML.TA0015": 4,
+   "AML.TA0016": 8,
    "AML.TA0010": 4,
    "AML.TA0006": 7,
+   "AML.TA0007": 1,
    "AML.TA0009": 3,
    "AML.TA0011": 3,
    "AML.TA0013": 9
@@ -3544,10 +3545,10 @@
      "AML.TA0001",
      "AML.TA0002",
      "AML.TA0005",
-     "AML.TA0007",
      "AML.TA0012",
      "AML.TA0014",
-     "AML.TA0015"
+     "AML.TA0015",
+     "AML.TA0016"
     ],
     "sectors": [
      "chemical",
@@ -3644,8 +3645,7 @@
       "technique": "AML.T0054",
       "name": "LLM Jailbreak",
       "tactics": [
-       "AML.TA0007",
-       "AML.TA0012"
+       "AML.TA0016"
       ],
       "rules": [
        "agentic_orchestration_behavior.yml",
@@ -4518,7 +4518,7 @@
      "AML.TA0003",
      "AML.TA0005",
      "AML.TA0006",
-     "AML.TA0007"
+     "AML.TA0016"
     ],
     "sectors": [
      "cryptocurrency"
@@ -4615,7 +4615,7 @@
       "name": "Modify AI Agent Configuration",
       "tactics": [
        "AML.TA0006",
-       "AML.TA0007"
+       "AML.TA0016"
       ],
       "rules": [
        "ai_agent_autostart_persistence.yml",
@@ -5036,11 +5036,11 @@
      "AML.TA0003",
      "AML.TA0004",
      "AML.TA0006",
-     "AML.TA0007",
      "AML.TA0009",
      "AML.TA0010",
      "AML.TA0011",
-     "AML.TA0013"
+     "AML.TA0013",
+     "AML.TA0016"
     ],
     "sectors": [
      "software-supply-chain"
@@ -5355,7 +5355,7 @@
       "name": "Modify AI Agent Configuration",
       "tactics": [
        "AML.TA0006",
-       "AML.TA0007"
+       "AML.TA0016"
       ],
       "rules": [
        "ai_agent_autostart_persistence.yml",
@@ -7133,8 +7133,7 @@
     ],
     "tactics": [
      "AML.TA0003",
-     "AML.TA0007",
-     "AML.TA0012"
+     "AML.TA0016"
     ],
     "sectors": [],
     "countries": [
@@ -7173,8 +7172,7 @@
       "technique": "AML.T0054",
       "name": "LLM Jailbreak",
       "tactics": [
-       "AML.TA0007",
-       "AML.TA0012"
+       "AML.TA0016"
       ],
       "rules": [
        "agentic_orchestration_behavior.yml",
@@ -7248,8 +7246,7 @@
     "owasp_agentic": [],
     "tactics": [
      "AML.TA0003",
-     "AML.TA0007",
-     "AML.TA0012"
+     "AML.TA0016"
     ],
     "sectors": [],
     "countries": [],
@@ -7284,8 +7281,7 @@
       "technique": "AML.T0054",
       "name": "LLM Jailbreak",
       "tactics": [
-       "AML.TA0007",
-       "AML.TA0012"
+       "AML.TA0016"
       ],
       "rules": [
        "agentic_orchestration_behavior.yml",
@@ -17579,7 +17575,7 @@
    {
     "id": "tactic:AML.TA0007",
     "type": "tactic",
-    "label": "AML.TA0007 Defense Evasion"
+    "label": "AML.TA0007 Stealth"
    },
    {
     "id": "tactic:AML.TA0009",
@@ -17615,6 +17611,11 @@
     "id": "tactic:AML.TA0015",
     "type": "tactic",
     "label": "AML.TA0015 Lateral Movement"
+   },
+   {
+    "id": "tactic:AML.TA0016",
+    "type": "tactic",
+    "label": "AML.TA0016 Defense Impairment"
    },
    {
     "id": "tool:AIRT-0001",
@@ -18306,12 +18307,7 @@
    },
    {
     "source": "atlas:AML.T0054",
-    "target": "tactic:AML.TA0007",
-    "rel": "in-tactic"
-   },
-   {
-    "source": "atlas:AML.T0054",
-    "target": "tactic:AML.TA0012",
+    "target": "tactic:AML.TA0016",
     "rel": "in-tactic"
    },
    {
@@ -18341,7 +18337,7 @@
    },
    {
     "source": "atlas:AML.T0081",
-    "target": "tactic:AML.TA0007",
+    "target": "tactic:AML.TA0016",
     "rel": "in-tactic"
    },
    {
