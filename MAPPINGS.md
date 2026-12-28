@@ -180,7 +180,7 @@ configs, plaintext credential files, model files, macOS autostart). It answers
 
 ## ATLAS Technique Index
 
-Titles are ATLAS 2026.11 names, generated from `artifacts/schema/technique-ids.json` by `artifacts/scripts/sync_mappings.py`.
+Titles are ATLAS 2026.12 names, generated from `artifacts/schema/technique-ids.json` by `artifacts/scripts/sync_mappings.py`.
 
 | ATLAS ID | Title | Tactic | Rule count |
 |----------|-------|--------|------------|
@@ -198,12 +198,12 @@ Titles are ATLAS 2026.11 names, generated from `artifacts/schema/technique-ids.j
 | T0051.000 | LLM Prompt Injection: Direct | Execution | 2 |
 | T0051.001 | LLM Prompt Injection: Indirect | Execution | 1 |
 | T0053    | AI Agent Tool Invocation | Execution, Privilege Escalation, Lateral Movement | 6 |
-| T0054    | LLM Jailbreak | Defense Evasion, Privilege Escalation | 5 |
+| T0054    | LLM Jailbreak | Defense Impairment | 5 |
 | T0055    | Unsecured Credentials | Credential Access | 2 |
 | T0070    | RAG Poisoning | Persistence | 3 |
 | T0080    | AI Agent Context Poisoning | Persistence | 1 |
 | T0080.000 | AI Agent Context Poisoning: Memory | Persistence | 2 |
-| T0081    | Modify AI Agent Configuration | Persistence, Defense Evasion | 4 |
+| T0081    | Modify AI Agent Configuration | Persistence, Defense Impairment | 4 |
 | T0083    | Credentials from AI Agent Configuration | Credential Access | 1 |
 | T0086    | Exfiltration via AI Agent Tool Invocation | Exfiltration | 20 |
 | T0096    | AI Service API | Command and Control | 11 |

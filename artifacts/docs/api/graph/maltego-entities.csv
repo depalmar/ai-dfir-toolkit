@@ -670,7 +670,7 @@ maltego.Phrase,tactic:AML.TA0003,tactic,AML.TA0003 Resource Development
 maltego.Phrase,tactic:AML.TA0004,tactic,AML.TA0004 Initial Access
 maltego.Phrase,tactic:AML.TA0005,tactic,AML.TA0005 Execution
 maltego.Phrase,tactic:AML.TA0006,tactic,AML.TA0006 Persistence
-maltego.Phrase,tactic:AML.TA0007,tactic,AML.TA0007 Defense Evasion
+maltego.Phrase,tactic:AML.TA0007,tactic,AML.TA0007 Stealth
 maltego.Phrase,tactic:AML.TA0009,tactic,AML.TA0009 Collection
 maltego.Phrase,tactic:AML.TA0010,tactic,AML.TA0010 Exfiltration
 maltego.Phrase,tactic:AML.TA0011,tactic,AML.TA0011 Impact
@@ -678,6 +678,7 @@ maltego.Phrase,tactic:AML.TA0012,tactic,AML.TA0012 Privilege Escalation
 maltego.Phrase,tactic:AML.TA0013,tactic,AML.TA0013 Credential Access
 maltego.Phrase,tactic:AML.TA0014,tactic,AML.TA0014 Command and Control
 maltego.Phrase,tactic:AML.TA0015,tactic,AML.TA0015 Lateral Movement
+maltego.Phrase,tactic:AML.TA0016,tactic,AML.TA0016 Defense Impairment
 maltego.Phrase,tool:AIRT-0001,tool,Claude Code
 maltego.Phrase,tool:AIRT-0002,tool,Cursor
 maltego.Phrase,tool:AIRT-0006,tool,Codeium / Windsurf
