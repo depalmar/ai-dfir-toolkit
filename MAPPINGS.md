@@ -4,7 +4,7 @@ Per-rule mapping of detection content to MITRE ATLAS techniques, OWASP Top 10 fo
 
 All rules are in open formats (Sigma / YARA / Suricata). Convert Sigma to any SIEM query language using [pySigma](https://github.com/SigmaHQ/pySigma) backends.
 
-**Scope:** 76 rule files / 171 individual signatures. Tables below are indexed by **rule file**; the ATLAS / OWASP counts at the bottom reflect per-file coverage (one rule file often tags multiple techniques and OWASP categories).
+**Scope:** 78 rule files / 173 individual signatures. Tables below are indexed by **rule file**; the ATLAS / OWASP counts at the bottom reflect per-file coverage (one rule file often tags multiple techniques and OWASP categories).
 
 ---
 
@@ -26,6 +26,8 @@ All rules are in open formats (Sigma / YARA / Suricata). Convert Sigma to any SI
 | Rule | Format | ATLAS | OWASP | ASI | CVE / Reference |
 |------|--------|-------|-------|-----|-----------------|
 | `mcp_tool_poisoning.yar` | YARA | T0115.002, T0110, T0086 | LLM03, LLM02 | ASI04, ASI02 | Invariant Labs 2025 |
+| `mcp_rug_pull_stateful_swap.yar` | YARA | T0110 | LLM04 | ASI04 | Invariant Labs 2025 |
+| `mcp_rug_pull_events.yml` | Sigma | T0110 | LLM04 | ASI04 | Invariant Labs 2025, MCP spec 2025-11-25 |
 | `mcp_config_tampering.yml` | Sigma | T0010 | LLM04 | ASI04 | CVE-2025-59536 |
 | `mcp_credential_access.yml` | Sigma | T0086 | LLM02 | ASI03 | Cyata 2025 |
 | `mcp_outbound_unknown_domain.rules` | Suricata | T0011, T0086, T0110 | LLM02, LLM03 | ASI04, ASI05 | CVE-2025-49596, CVE-2025-6514 |
@@ -208,7 +210,7 @@ Titles are ATLAS 2026.11 names, generated from `artifacts/schema/technique-ids.j
 | T0086    | Exfiltration via AI Agent Tool Invocation | Exfiltration | 20 |
 | T0096    | AI Service API | Command and Control | 11 |
 | T0098    | AI Agent Tool Credential Harvesting | Credential Access | 1 |
-| T0110    | AI Agent Tool Poisoning | Persistence | 3 |
+| T0110    | AI Agent Tool Poisoning | Persistence | 5 |
 | T0115.002 | Publish Poisoned AI Artifacts: AI Agent Tools | Resource Development | 1 |
 | T0116    | Autonomous Reconnaissance | Reconnaissance | 1 |
 
@@ -225,7 +227,7 @@ visible rather than merely absent.
 | LLM01    | Prompt Injection | 12 | LLM01 |
 | LLM02    | Sensitive Information Disclosure | 16 | LLM02 |
 | LLM03    | Excessive Agency | 24 | LLM06 |
-| LLM04    | Supply Chain | 13 | LLM03 |
+| LLM04    | Supply Chain | 15 | LLM03 |
 | LLM05    | Data and Model Poisoning | 0 | LLM04 |
 | LLM06    | Unbounded Consumption | 6 | LLM10 |
 | LLM07    | Misinformation | 0 | LLM09 |
@@ -250,7 +252,7 @@ map, which cites the 2025 list, translated to 2026 IDs through
 | ASI01 | Agent Goal Hijack | 10 | LLM01, LLM03 |
 | ASI02 | Tool Misuse and Exploitation | 6 | LLM03 |
 | ASI03 | Identity and Privilege Abuse | 6 | LLM01, LLM02, LLM03 |
-| ASI04 | Agentic Supply Chain Vulnerabilities | 17 | LLM04 |
+| ASI04 | Agentic Supply Chain Vulnerabilities | 19 | LLM04 |
 | ASI05 | Unexpected Code Execution | 11 | LLM01, LLM10 |
 | ASI06 | Memory and Context Poisoning | 5 | LLM01, LLM05, LLM09 |
 | ASI07 | Insecure Inter-Agent Communication | 0 | LLM02, LLM03 |

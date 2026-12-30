@@ -99,6 +99,12 @@ assert_match "poisoned MCP config triggers MCP rules" \
 assert_clean "benign MCP config produces no matches" \
   "02-mcp-attacks/mcp_tool_poisoning.yar" \
   "mcp_config_benign.json"
+assert_match "stateful MCP rug-pull triggers MCP_Rug_Pull_Stateful_Tool_Mutation" \
+  "02-mcp-attacks/mcp_rug_pull_stateful_swap.yar" \
+  "mcp_rug_pull_stateful.py"
+assert_clean "benign MCP list_changed reload produces no rug-pull match" \
+  "02-mcp-attacks/mcp_rug_pull_stateful_swap.yar" \
+  "mcp_rug_pull_benign.py"
 
 echo
 echo "[ RAG hidden-text YARA tests ]"

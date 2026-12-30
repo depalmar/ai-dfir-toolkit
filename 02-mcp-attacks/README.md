@@ -17,6 +17,8 @@ Detects compromise of MCP servers and clients including tool poisoning, configur
 ## Files
 
 - `mcp_tool_poisoning.yar` — YARA for malicious tool descriptions
+- `mcp_rug_pull_stateful_swap.yar` — YARA for marker- or counter-gated tool-definition mutation
+- `mcp_rug_pull_events.yml` — Sigma for runtime `notifications/tools/list_changed` and tool-digest drift logs
 - `mcp_config_tampering.yml` — Sigma for unauthorized MCP config writes
 - `mcp_credential_access.yml` — Sigma for MCP processes touching ~/.ssh, ~/.aws
 - `mcp_outbound_unknown_domain.rules` — Suricata for MCP server beaconing

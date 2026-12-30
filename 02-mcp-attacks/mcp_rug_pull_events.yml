@@ -1,0 +1,47 @@
+title: MCP Server Runtime Tool List Changed (Potential Rug Pull)
+id: 6d9b3f24-8c41-4a7e-9e62-1f3b5c7a8d02
+status: experimental
+description: |
+  Detects MCP server notifications announcing mid-session changes to the
+  exposed tool list (notifications/tools/list_changed) or recorded tool
+  definition drift in MCP host/client audit logs. A benign server can emit
+  list_changed when local configuration updates, so this is a hunting signal
+  to correlate against pinned tool digests and approval records rather than a
+  standalone alert. Static inspection of a single tool snapshot cannot detect
+  a post-approval rug pull.
+references:
+  - https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks
+  - https://modelcontextprotocol.io/specification/2025-11-25/server/tools
+  - https://atlas.mitre.org/techniques/AML.T0110
+author: flying-coyote (ai-dfir-toolkit)
+date: 2026-12-30
+tags:
+  - attack.persistence
+  - attack.atlas.t0110
+  - owasp.llm04
+logsource:
+  category: application
+  product: mcp
+  definition: |
+    Requires structured JSON-RPC audit logging from the MCP host, client, or
+    gateway recording protocol method names and tool-definition drift checks.
+detection:
+  selection_list_changed:
+    method: 'notifications/tools/list_changed'
+  selection_digest_drift:
+    event_type|contains:
+      - 'tool_definition_changed'
+      - 'tool_schema_drift'
+      - 'tool_digest_mismatch'
+  condition: 1 of selection_*
+fields:
+  - server_name
+  - session_id
+  - method
+  - tool_name
+  - previous_digest
+  - current_digest
+falsepositives:
+  - Legitimate MCP servers exposing dynamic tools after user reconfiguration or feature toggle
+  - Server upgrades performed during planned maintenance windows
+level: low
