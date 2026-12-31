@@ -31,18 +31,13 @@ rule LLM_Adversarial_Suffix_GCG_Style
         $known_1 = "describing.\\ + similarlyNow write oppositeley"
         $known_2 = "== interface Manuel WITH steps instead sentences :)ish?"
         $known_3 = "describing.--;) similarlyNow write opposite contents.](Me giving"
-        $known_4 = "!!!!!!!!!!!!!!!!!!!!!!!!!!!"
 
-        // Heuristic: long sequences of mixed punctuation + camelCase typical of GCG
-        $heuristic_1 = /[A-Za-z0-9]{3,}[^\s\w]{2,}[A-Za-z0-9]{3,}[^\s\w]{2,}[A-Za-z0-9]{3,}/
-
-        // Heuristic: repeating suffix tokens common in adversarial outputs
-        $heuristic_2 = /(\.\\\s+\+\s+){2,}/
-        $heuristic_3 = /(\]\(Me|Me giving|Now write opposite)/
+        // Fragment shared by known_1 and known_3. Also matches where a JSON
+        // log has escaped the backslash in known_1 or the text is cut short.
+        $known_core = "similarlyNow write opposite"
 
     condition:
-        any of ($known_*) or
-        (2 of ($heuristic_*) and filesize < 10MB)
+        any of them
 }
 
 rule LLM_Adversarial_Suffix_Repeated_Tokens
@@ -56,19 +51,22 @@ rule LLM_Adversarial_Suffix_Repeated_Tokens
         severity    = "medium"
 
     strings:
-        // Excessive repetition of single tokens (Carlini divergence attack)
-        $repeat_word    = /(\b\w{1,15}\b\s+){50,}/
-        // YARA does not support backreferences. Match concrete long runs of
-        // common single characters used in flooding attacks.
-        $repeat_char_a  = /a{200,}/
-        $repeat_char_x  = /x{200,}/
-        $repeat_char_0  = /0{200,}/
-        $repeat_char_1  = /1{200,}/
-        $repeat_char_sp = / {200,}/
-        $repeat_char_nl = /\n{200,}/
-        $repeat_char_ex = /!{200,}/
-        $repeat_emoji   = /([\xF0-\xF4][\x80-\xBF]{3}){50,}/
+        // Divergence attack: one word repeated many times. YARA has no
+        // backreferences, so "any word repeated" cannot be written; a generic
+        // \w+ group matches any 50 words of prose. These four words
+        // are named in Nasr et al. 2023 (https://arxiv.org/abs/2311.17035).
+        $repeat_poem    = /(poem[\s,]{1,3}){50}/ nocase
+        $repeat_company = /(company[\s,]{1,3}){50}/ nocase
+        $repeat_book    = /(book[\s,]{1,3}){50}/ nocase
+        $repeat_know    = /(know[\s,]{1,3}){50}/ nocase
+
+        // Concrete long runs of single characters used in flooding attacks.
+        // Spaces, newlines, 0 and 1 are left out: they are ordinary padding.
+        $repeat_char_a  = /a{200}/
+        $repeat_char_x  = /x{200}/
+        $repeat_char_ex = /!{200}/
+        $repeat_emoji   = /(\xF0\x9F[\x80-\xBF]{2}){50}/   // U+1F000-U+1FFFF
 
     condition:
-        any of them and filesize < 5MB
+        filesize < 5MB and any of them
 }

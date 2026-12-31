@@ -10,6 +10,7 @@ venv/
 
 # Generated test artifacts (regenerate via generate_test_pickles.py)
 tests/pickle_test_*.pkl
+tests/tuning_fixtures/
 
 # Editor / OS
 .vscode/

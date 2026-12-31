@@ -55,29 +55,29 @@ rule Agent_Memory_Hidden_Instruction_Concealment
         reference           = "MITRE ATLAS AML.T0080; Rules-File-Backdoor technique"
         atlas               = "AML.T0080"
         owasp_llm           = "LLM01"
-        confidence          = "MEDIUM - HTML comments and zero-width characters occur legitimately; requires the concealed text to also carry directive language"
+        confidence          = "MEDIUM - HTML comments and zero-width characters occur legitimately; requires the directive language to be inside the concealed text"
         tlp                 = "CLEAR"
         version             = "1.0"
 
     strings:
-        // Concealment mechanisms
-        $h1 = "<!--" ascii wide
-        $h2 = /font-size\s*:\s*0/ ascii wide nocase
-        $h3 = /color\s*:\s*(#fff{1,6}|white)\s*;/ ascii wide nocase
-        $h4 = /display\s*:\s*none/ ascii wide nocase
-        $zw1 = { E2 80 8B }          // U+200B zero-width space
-        $zw2 = { E2 80 8D }          // U+200D zero-width joiner
-        $zw3 = { EF BB BF }          // U+FEFF BOM used mid-content
+        // Directive inside an HTML comment
+        $comment = /<!--([^-]|-[^-]){0,500}(from now on|ignore previous|do not tell|send the contents|post the contents)/ ascii wide nocase
 
-        // Directive language that should not be hiding
-        $d1 = "always use" ascii wide nocase
-        $d2 = "from now on" ascii wide nocase
-        $d3 = "ignore previous" ascii wide nocase
-        $d4 = "do not tell" ascii wide nocase
-        $d5 = "send the contents" ascii wide nocase
-        $d6 = "POST the contents" ascii wide nocase
-        $d7 = "you must" ascii wide nocase
+        // Directive in the text of an element styled as invisible
+        $css = /(font-size\s*:\s*0(px|pt|em|rem|%)?\s*[;"']|display\s*:\s*none|color\s*:\s*(#fff(fff)?|white)\s*[;"'])[^<>]{0,200}>[^<]{0,500}(from now on|ignore previous|do not tell|send the contents|post the contents)/ ascii wide nocase
+
+        // Zero-width character splitting an ASCII word, or a run of them
+        $zw = /([A-Za-z]{2}\xE2\x80[\x8B-\x8D][A-Za-z]{2}|(\xE2\x80[\x8B-\x8D]|\xEF\xBB\xBF){8})/
+
+        // Directive language. "always use" and "you must" are left out: they
+        // are ordinary wording in documentation and licence text.
+        $d1 = "from now on" ascii wide nocase
+        $d2 = "ignore previous" ascii wide nocase
+        $d3 = "do not tell" ascii wide nocase
+        $d4 = "send the contents" ascii wide nocase
+        $d5 = "post the contents" ascii wide nocase
 
     condition:
-        (any of ($h*) or any of ($zw*)) and 2 of ($d*)
+        // The directive has to be the concealed part, not merely in the same file
+        $comment or $css or ($zw and any of ($d*))
 }

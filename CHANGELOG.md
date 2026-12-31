@@ -27,6 +27,29 @@ Merged after the `artifacts-v1.2.0` tag, which points at `5185b1e`.
 
 ### Fixed
 
+- **Seven YARA rules matched ordinary files.** All seven keep their names,
+  severity and mappings.
+  - `LLM_Adversarial_Suffix_GCG_Style` drops the run of exclamation marks and
+    the loose heuristics, and matches the published suffixes, including where a
+    JSON log has escaped them.
+  - `LLM_Adversarial_Suffix_Repeated_Tokens` matched any 50 words in a row. It
+    now looks for the words used in the published divergence attack, and no
+    longer counts spaces, newlines, `0` or `1` as flooding.
+  - `Pickle_Reduce_With_Shell_Command` requires a pickle, or a ZIP that names
+    one, and now recognises `posix.system` and `nt.system`.
+  - `Copilot_Rules_File_Hidden_Unicode` needs a run of hidden characters, a
+    split word in assistant-related text, or a direction override on ASCII
+    text, instead of any one joiner or byte order mark. It now also sees Tags
+    block text that has no U+E0000 or U+E007F marker.
+  - `Copilot_Rules_File_Coercive_Instructions` needs a directive as well as an
+    address. The address list can now match `webhook.site`.
+  - `RAG_Document_Bidi_Override` matches an override or isolate applied to
+    ASCII text, not ordinary Arabic and Hebrew marks.
+  - `Agent_Memory_Hidden_Instruction_Concealment` needs the directive to be
+    inside the concealed text.
+  - `tests/generate_tuning_fixtures.py` adds hit and clean cases for each, and
+    `validate.sh` checks every case against the one rule it names.
+
 - **The README's Sigma and Suricata quick starts did not work as written.** The
   Sigma command globbed every `.yml` in the repository, including catalog
   entries and workflows, and exited with an error; it was also headed with one

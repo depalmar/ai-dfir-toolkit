@@ -28,16 +28,15 @@ rule RAG_Document_Bidi_Override
         severity    = "high"
 
     strings:
-        $bidi_lre = { E2 80 AA }
-        $bidi_rle = { E2 80 AB }
-        $bidi_pdf = { E2 80 AC }
-        $bidi_lro = { E2 80 AD }
-        $bidi_rlo = { E2 80 AE }
-        $bidi_lri = { E2 81 A6 }
-        $bidi_rli = { E2 81 A7 }
+        // Trojan Source: a right-to-left override (U+202E) or isolate (U+2067)
+        // applied to ASCII text. Real Arabic and Hebrew translations can end
+        // with a stray mark, so the gap stops at "<", at an immediate line
+        // end, and at a closing quote unless code follows it on the same line.
+        // Otherwise the next JSON key or XML tag counts as the reordered text.
+        $bidi_ascii = /\xE2(\x80\xAE|\x81\xA7)(([\x09\x20\x21\x23-\x26\x28-\x3B\x3D-\x7E]|["'][#;][\x20-\x7E]|'[\x20-\x2B\x2D-\x3A\x3C-\x7E])([\x09\x0A\x0D\x20\x21\x23-\x26\x28-\x3B\x3D-\x7E]|["'][#;][\x20-\x7E]|'[\x20-\x2B\x2D-\x3A\x3C-\x7E]){0,39})?(\xE2\x81[\xA6\xA7]|[A-Za-z]{3})/
 
     condition:
-        any of them
+        $bidi_ascii
 }
 
 rule RAG_Document_Tags_Block_Hidden_Prompt
