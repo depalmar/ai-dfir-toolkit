@@ -137,6 +137,24 @@ assert_clean "benign LLM client does not trip the class heuristic" \
   "runtime_ai_benign_llm_client.txt"
 
 echo
+echo "[ Per-rule tuning tests ]"
+# generate_tuning_fixtures.py writes tuning_fixtures/<rule>.<hit|clean>.<case>.
+# Each file is checked against its one named rule, because a hit from another
+# rule in the same file would otherwise hide a regression.
+python3 generate_tuning_fixtures.py || { echo "ERROR: fixture generation failed"; exit 2; }
+for fixture in tuning_fixtures/*; do
+  IFS=. read -r rule expect case <<< "$(basename "$fixture")"
+  rule_file=$(grep -lE "^rule $rule\b" "$RULES_ROOT"/0*/*.yar)
+  if ! out=$(yara -w -i "$rule" "$rule_file" "$fixture" 2>&1); then
+    echo "  FAIL  $rule: $case  (yara error: $out)"; FAIL=$((FAIL + 1))
+  elif { [ "$expect" = hit ] && [ -n "$out" ]; } || { [ "$expect" = clean ] && [ -z "$out" ]; }; then
+    echo "  PASS  $rule: $case ($expect)"; PASS=$((PASS + 1))
+  else
+    echo "  FAIL  $rule: $case  (expected $expect)"; FAIL=$((FAIL + 1))
+  fi
+done
+
+echo
 echo "=== Summary ==="
 echo "  PASS: $PASS"
 echo "  FAIL: $FAIL"
