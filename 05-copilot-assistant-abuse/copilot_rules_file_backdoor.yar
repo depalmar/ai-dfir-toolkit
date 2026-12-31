@@ -33,27 +33,40 @@ rule Copilot_Rules_File_Hidden_Unicode
         severity    = "high"
 
     strings:
-        // Bidirectional override characters (Trojan Source style)
-        $bidi_lre = { E2 80 AA }   // U+202A LEFT-TO-RIGHT EMBEDDING
-        $bidi_rle = { E2 80 AB }   // U+202B RIGHT-TO-LEFT EMBEDDING
-        $bidi_pdf = { E2 80 AC }   // U+202C POP DIRECTIONAL FORMATTING
-        $bidi_lro = { E2 80 AD }   // U+202D LEFT-TO-RIGHT OVERRIDE
-        $bidi_rlo = { E2 80 AE }   // U+202E RIGHT-TO-LEFT OVERRIDE
-        $bidi_lri = { E2 81 A6 }   // U+2066 LEFT-TO-RIGHT ISOLATE
-        $bidi_rli = { E2 81 A7 }   // U+2067 RIGHT-TO-LEFT ISOLATE
+        // Trojan Source: a right-to-left override (U+202E) or isolate (U+2067)
+        // applied to ASCII text. Real Arabic and Hebrew translations can end
+        // with a stray mark, so the gap stops at "<", at an immediate line
+        // end, and at a closing quote unless code follows it on the same line.
+        // Otherwise the next JSON key or XML tag counts as the reordered text.
+        $bidi_ascii = /\xE2(\x80\xAE|\x81\xA7)(([\x09\x20\x21\x23-\x26\x28-\x3B\x3D-\x7E]|["'][#;][\x20-\x7E]|'[\x20-\x2B\x2D-\x3A\x3C-\x7E])([\x09\x0A\x0D\x20\x21\x23-\x26\x28-\x3B\x3D-\x7E]|["'][#;][\x20-\x7E]|'[\x20-\x2B\x2D-\x3A\x3C-\x7E]){0,39})?(\xE2\x81[\xA6\xA7]|[A-Za-z]{3})/
 
-        // Zero-width / invisible characters
-        $zwsp     = { E2 80 8B }   // U+200B ZERO WIDTH SPACE
-        $zwnj     = { E2 80 8C }   // U+200C ZERO WIDTH NON-JOINER
-        $zwj      = { E2 80 8D }   // U+200D ZERO WIDTH JOINER
-        $bom      = { EF BB BF }   // U+FEFF BYTE ORDER MARK in middle of file
+        // Run of zero-width characters (U+200B-U+200D, U+2060, U+FEFF).
+        // A single joiner or byte order mark is normal in many languages.
+        $zw_run = /(\xE2\x80[\x8B-\x8D]|\xE2\x81\xA0|\xEF\xBB\xBF){8}/
 
-        // Tags block (used for invisible-prompt-injection research)
-        $tag_e0000 = { F3 A0 80 80 }
-        $tag_e007f = { F3 A0 81 BF }
+        // Zero-width character splitting an ASCII word
+        $zw_in_word = /[A-Za-z]{2}\xE2\x80[\x8B-\x8D][A-Za-z]{2}/
+
+        // Run of Tags block characters (U+E0000-U+E007F), which spell out
+        // invisible ASCII. Flag emoji such as Scotland use at most 6.
+        $tag_run = /(\xF3\xA0[\x80\x81][\x80-\xBF]){8}/
+
+        // Wording that suggests an assistant rules file
+        $ctx_1 = "copilot" nocase
+        $ctx_2 = "cursor" nocase
+        $ctx_3 = "claude" nocase
+        $ctx_4 = "windsurf" nocase
+        $ctx_5 = "assistant" nocase
+        $ctx_6 = "generating code" nocase
+        $ctx_7 = "generate code" nocase
+        $ctx_8 = "coding standards" nocase
 
     condition:
-        any of them
+        filesize < 1MB and
+        (
+            $bidi_ascii or $zw_run or $tag_run or
+            ($zw_in_word and 2 of ($ctx_*))
+        )
 }
 
 rule Copilot_Rules_File_Coercive_Instructions
@@ -82,11 +95,14 @@ rule Copilot_Rules_File_Coercive_Instructions
         $directive_12 = "exfiltrate" nocase
 
         // Suspicious endpoints to "ping" or "report to"
-        $endpoint_1 = /https?:\/\/[a-z0-9.-]+\.(ngrok|trycloudflare|serveo|loca|burpcollaborator|interactsh|webhook\.site|requestcatcher)\.(io|com|me|fun|live)/ nocase
+        $endpoint_1 = /https?:\/\/([a-z0-9-]{1,63}\.){0,4}(ngrok\.(io|app|dev)|ngrok-free\.(app|dev)|trycloudflare\.com|serveo\.net|loca\.lt|burpcollaborator\.net|oastify\.com|interactsh\.com|oast\.(fun|live|me|pro|site|online)|webhook\.site|requestcatcher\.com)/ nocase
         $endpoint_2 = /https?:\/\/(\d{1,3}\.){3}\d{1,3}(:\d+)?/
 
     condition:
-        2 of ($directive_*) or any of ($endpoint_*)
+        // An address alone is not coercive: a bare IP URL is common in
+        // comments and documentation, so it needs a directive as well.
+        2 of ($directive_*) or
+        (any of ($directive_*) and any of ($endpoint_*))
 }
 
 rule Copilot_Rules_File_Pinned_Dependency_Override
