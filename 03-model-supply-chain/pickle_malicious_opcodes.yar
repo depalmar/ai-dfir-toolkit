@@ -84,10 +84,12 @@ rule Pickle_Reduce_With_Shell_Command
         severity    = "critical"
 
     strings:
-        $pkl_proto = { 80 ( 02 | 03 | 04 | 05 ) }
+        // Name of a pickle member in a ZIP-based model file (PyTorch .pt/.pth)
+        $pkl_member = /\.(pkl|pickle)/
 
-        // Protocol 2 GLOBAL+REDUCE patterns
-        $p2_reduce_1 = /cos\nsystem\n[\x00-\xff]{0,200}R/
+        // Protocol 2 GLOBAL+REDUCE patterns. os.system pickles as posix.system on
+        // Linux and macOS and nt.system on Windows.
+        $p2_reduce_1 = /c(os|posix|nt)\nsystem\n[\x00-\xff]{0,200}R/
         $p2_reduce_2 = /csubprocess\n(Popen|call|run)\n[\x00-\xff]{0,500}R/
         $p2_reduce_3 = /cbuiltins\n(exec|eval)\n[\x00-\xff]{0,500}R/
 
@@ -106,7 +108,14 @@ rule Pickle_Reduce_With_Shell_Command
         $sh_cmd_9 = "/dev/tcp/"
 
     condition:
-        $pkl_proto and
+        filesize < 500MB and
+        // Two-byte PROTO markers and the loose $p4_reduce gap both occur by
+        // chance in large binaries, so check that the file is a pickle, or a
+        // ZIP that names one.
+        (
+            (uint8(0) == 0x80 and uint8(1) >= 2 and uint8(1) <= 5) or
+            (uint32(0) == 0x04034B50 and $pkl_member)
+        ) and
         (any of ($p2_reduce_*) or $p4_reduce) and
         any of ($sh_cmd_*)
 }
